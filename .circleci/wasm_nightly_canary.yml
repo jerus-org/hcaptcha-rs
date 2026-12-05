@@ -8,8 +8,13 @@ version: 2.1
 #
 # Monitors hcaptcha-rs WASM compatibility with the latest Rust nightly.
 # Tracks the removal of --allow-undefined from the WASM linker (Rust 1.96,
-# stable 2026-05-28). When the test fails it files a GitHub issue — the
-# pipeline itself always exits green so it never blocks a PR.
+# stable 2026-05-28).
+#
+# On a branch the test job runs with no context, so branch-built code never
+# sees the `pcu-app` credentials, and it fails when the WASM test fails, so the
+# check can gate a pull request. On main, including the scheduled run, a
+# failure files a GitHub issue and the job exits green; only that job uses the
+# `pcu-app` context.
 #
 # See: https://blog.rust-lang.org/2026/04/04/changes-to-webassembly-targets-and-handling-undefined-symbols/
 #
@@ -18,8 +23,7 @@ version: 2.1
 # This file must be registered as a separate CircleCI pipeline configuration.
 # It supports two triggers that both point at this file:
 #
-#   1. Push trigger  — runs on every branch push (parallel to config.yml, no
-#                      impact on PR approval or merge)
+#   1. Push trigger  — runs on every branch push (parallel to config.yml)
 #   2. Schedule trigger — runs on a cron schedule (daily while 1.96 is pending)
 #
 # Register via the CircleCI UI:
@@ -55,10 +59,9 @@ orbs:
   toolkit: jerus-org/circleci-toolkit@8.0.3
   node: circleci/node@7.2.1
 
-jobs:
-  test_wasm_nightly:
-    executor:
-      name: toolkit/rust_wasi_rolling
+commands:
+  install_wasm_nightly:
+    description: Check out the repository and install the latest nightly with the WASM target.
     steps:
       - checkout
 
@@ -77,6 +80,28 @@ jobs:
               --profile minimal \
               --no-self-update
             echo "Nightly version: $(rustup run nightly cargo --version)"
+
+jobs:
+  # Branches: no context. A failing WASM test fails the job.
+  test_wasm_nightly:
+    executor:
+      name: toolkit/rust_wasi_rolling
+    steps:
+      - install_wasm_nightly
+
+      - run:
+          name: Run WASM tests on nightly (undefined-symbol canary)
+          command: |
+            cd crates/test-wasm
+            RUSTUP_TOOLCHAIN=nightly wasm-pack test --node
+
+  # main: needs the `pcu-app` context to file the issue. A failing WASM test
+  # files an issue and the job still exits green.
+  report_wasm_nightly:
+    executor:
+      name: toolkit/rust_wasi_rolling
+    steps:
+      - install_wasm_nightly
 
       - run:
           name: Run WASM tests on nightly (undefined-symbol canary)
@@ -108,7 +133,7 @@ jobs:
             cat > /tmp/wasm_canary_issue.md \<<BODY
             ## WASM nightly canary failure
 
-            The \`test_wasm_nightly\` canary detected a failure with the latest nightly
+            The WASM nightly canary detected a failure with the latest nightly
             toolchain. Investigate before Rust 1.96 stable (2026-05-28).
 
             | | |
@@ -130,4 +155,11 @@ workflows:
   wasm_nightly_canary:
     jobs:
       - test_wasm_nightly:
+          filters:
+            branches:
+              ignore: main
+      - report_wasm_nightly:
           context: pcu-app
+          filters:
+            branches:
+              only: main
