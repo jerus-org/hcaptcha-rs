@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs-add CLAUDE.md with agent rules(pr [#1707])
 - refactor-replace chrono with jiff in tests(pr [#1709])
+- chore-derive audit.toml, toolkit 8.1.1(pr [#1711])
 
 ### Fixed
 
@@ -1963,6 +1964,7 @@ emitted if a tracing subscriber is not found.
 [#1709]: https://github.com/jerus-org/hcaptcha-rs/pull/1709
 [#1714]: https://github.com/jerus-org/hcaptcha-rs/pull/1714
 [#1713]: https://github.com/jerus-org/hcaptcha-rs/pull/1713
+[#1711]: https://github.com/jerus-org/hcaptcha-rs/pull/1711
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
