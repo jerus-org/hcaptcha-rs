@@ -44,56 +44,55 @@
 //! #     ip: String,
 //! #     key: String,
 //! # }
-//! impl Hcaptcha for ContactForm {
+//! impl ::hcaptcha::Hcaptcha for ContactForm {
 //!     fn valid_response(
 //!         &self,
 //!         secret: &str,
-//!         uri: Option<String>,
-//!     ) -> std::pin::Pin<
-//!         Box<
-//!             dyn std::future::Future<
-//!                     Output = Result<hcaptcha::Response,
-//!                                     hcaptcha::Error>,
-//!                                     >,
+//!         uri: ::core::option::Option<::std::string::String>,
+//!     ) -> ::std::pin::Pin<
+//!         ::std::boxed::Box<
+//!             dyn ::std::future::Future<
+//!                 Output = ::core::result::Result<::hcaptcha::Response, ::hcaptcha::Error>,
+//!             >,
 //!         >,
 //!     > {
-//!         let mut client = hcaptcha::Client::new();
-//!         if let Some(u) = uri {
+//!         let mut client = ::hcaptcha::Client::new();
+//!         if let ::core::option::Option::Some(u) = uri {
 //!             match client.set_url(&u) {
-//!                 Ok(c) => client = c,
-//!                 Err(e) => {
-//!                     return Box::pin(async { Err(e) });
+//!                 ::core::result::Result::Ok(c) => client = c,
+//!                 ::core::result::Result::Err(e) => {
+//!                     return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
 //!                 }
 //!             };
 //!         };
 //!         #[allow(unused_mut)]
 //!         let mut captcha;
-//!         match hcaptcha::Captcha::new(&self.hcaptcha) {
-//!             Ok(c) => captcha = c,
-//!             Err(e) => {
-//!                 return Box::pin(async { Err(e) });
+//!         match ::hcaptcha::Captcha::new(&self.hcaptcha) {
+//!             ::core::result::Result::Ok(c) => captcha = c,
+//!             ::core::result::Result::Err(e) => {
+//!                 return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
 //!             }
 //!         };
 //!         match captcha.set_remoteip(&self.ip) {
-//!             Ok(c) => captcha = c,
-//!             Err(e) => {
-//!                 return Box::pin(async { Err(e) });
+//!             ::core::result::Result::Ok(c) => captcha = c,
+//!             ::core::result::Result::Err(e) => {
+//!                 return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
 //!             }
 //!         };
 //!         match captcha.set_sitekey(&self.key) {
-//!             Ok(c) => captcha = c,
-//!             Err(e) => {
-//!                 return Box::pin(async { Err(e) });
+//!             ::core::result::Result::Ok(c) => captcha = c,
+//!             ::core::result::Result::Err(e) => {
+//!                 return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
 //!             }
 //!         };
 //!         let request;
-//!         match hcaptcha::Request::new(&secret, captcha) {
-//!             Ok(r) => request = r,
-//!             Err(e) => {
-//!                 return Box::pin(async { Err(e) });
+//!         match ::hcaptcha::Request::new(&secret, captcha) {
+//!             ::core::result::Result::Ok(r) => request = r,
+//!             ::core::result::Result::Err(e) => {
+//!                 return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
 //!             }
 //!         };
-//!         Box::pin(client.verify(request))
+//!         ::std::boxed::Box::pin(client.verify(request))
 //!     }
 //! }
 //!```
@@ -150,15 +149,15 @@ fn impl_hcaptcha(ast: &DeriveInput) -> Result<TokenStream, syn::Error> {
     let sitekey = get_optional_attribute(&attributes, "sitekey", "set_sitekey");
 
     let gen = quote! {
-        impl #impl_generics Hcaptcha for #name #ty_generics #where_clause {
-            fn valid_response(&self, secret: &str, uri: Option<String>) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<hcaptcha::Response, hcaptcha::Error>> >>  {
-                let mut client = hcaptcha::Client::new();
-                if let Some(u) = uri {
+        impl #impl_generics ::hcaptcha::Hcaptcha for #name #ty_generics #where_clause {
+            fn valid_response(&self, secret: &str, uri: ::core::option::Option<::std::string::String>) -> ::std::pin::Pin<::std::boxed::Box<dyn ::std::future::Future<Output = ::core::result::Result<::hcaptcha::Response, ::hcaptcha::Error>> >>  {
+                let mut client = ::hcaptcha::Client::new();
+                if let ::core::option::Option::Some(u) = uri {
                         match client.set_url(&u)
                          {
-                            Ok(c) => client = c,
-                            Err(e) => {
-                                return Box::pin(async { Err(e) });
+                            ::core::result::Result::Ok(c) => client = c,
+                            ::core::result::Result::Err(e) => {
+                                return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
                             }
                         };
                 };
@@ -167,13 +166,13 @@ fn impl_hcaptcha(ast: &DeriveInput) -> Result<TokenStream, syn::Error> {
                 #remoteip
                 #sitekey;
                 let request;
-                match hcaptcha::Request::new(&secret, captcha) {
-                    Ok(r) => request = r,
-                    Err(e) => {
-                        return Box::pin(async { Err(e) } );
+                match ::hcaptcha::Request::new(&secret, captcha) {
+                    ::core::result::Result::Ok(r) => request = r,
+                    ::core::result::Result::Err(e) => {
+                        return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) } );
                     }
                 };
-                Box::pin(client.verify(request))
+                ::std::boxed::Box::pin(client.verify(request))
             }
         }
     };
@@ -204,9 +203,9 @@ fn get_optional_attribute(
             let i = <&proc_macro2::Ident>::clone(i);
             quote! {
                 match captcha.#method(&self.#i) {
-                    Ok(c) => captcha = c,
-                    Err(e) => {
-                        return Box::pin(async { Err(e) });
+                    ::core::result::Result::Ok(c) => captcha = c,
+                    ::core::result::Result::Err(e) => {
+                        return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
                     }
                 };
             }
@@ -238,10 +237,10 @@ fn get_required_attribute(
             Ok(quote! {
                 #[allow(unused_mut)]
                 let mut captcha;
-                match hcaptcha::Captcha::new(&self.#i) {
-                    Ok(c) => captcha = c,
-                    Err(e) => {
-                        return Box::pin(async{Err(e)});
+                match ::hcaptcha::Captcha::new(&self.#i) {
+                    ::core::result::Result::Ok(c) => captcha = c,
+                    ::core::result::Result::Err(e) => {
+                        return ::std::boxed::Box::pin(async{ ::core::result::Result::Err(e) });
                     }
                 };
             })
@@ -331,9 +330,9 @@ mod tests {
 
         let expected = quote! {
             match captcha.test_method(&self.test_field) {
-                Ok(c) => captcha = c,
-                Err(e) => {
-                    return Box::pin(async { Err(e) });
+                ::core::result::Result::Ok(c) => captcha = c,
+                ::core::result::Result::Err(e) => {
+                    return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
                 }
             };
         };
@@ -360,9 +359,9 @@ mod tests {
 
         let expected = quote! {
             match captcha.custom_method(&self.field) {
-                Ok(c) => captcha = c,
-                Err(e) => {
-                    return Box::pin(async { Err(e) });
+                ::core::result::Result::Ok(c) => captcha = c,
+                ::core::result::Result::Err(e) => {
+                    return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
                 }
             };
         };
