@@ -26,7 +26,6 @@ publish = false
 
 [workspace.dependencies]
 axum = "0.8.9"
-chrono = "0.4.45"
 claims = "0.8.0"
 clap = "4.6.7"
 clap-verbosity-flag = "3.0.4"
@@ -34,6 +33,7 @@ color-eyre = "0.6.5"
 env_logger = "0.11.11"
 hex = "0.4.3"
 itertools = "0.15.0"
+jiff = { version = "0.2.38", default-features = false, features = ["std"] }
 lambda_runtime = "1.5.0"
 log = "0.4.34"
 macrotest = "1.2.1"

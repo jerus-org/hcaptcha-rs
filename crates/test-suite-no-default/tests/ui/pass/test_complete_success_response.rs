@@ -4,9 +4,9 @@
 
 mod helper;
 
-use chrono::{TimeDelta, Utc};
 use claims::assert_ok;
 use hcaptcha::Hcaptcha;
+use jiff::{SignedDuration, Timestamp};
 use serde_json::json;
 use wiremock::matchers::{body_string, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -34,10 +34,10 @@ async fn main() {
         &token, &remoteip, &sitekey, &secret
     );
 
-    let timestamp = Utc::now()
-        .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+    let timestamp = Timestamp::now()
+        .checked_sub(SignedDuration::from_mins(10))
         .unwrap()
-        .to_rfc3339();
+        .to_string();
 
     let response_template = ResponseTemplate::new(200).set_body_json(json!({
         "success": true,

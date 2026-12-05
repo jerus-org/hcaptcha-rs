@@ -5,8 +5,8 @@
 use std::{collections::HashSet, fmt::Display};
 
 use axum::Form;
-use chrono::{TimeDelta, Utc};
 use hcaptcha::Code;
+use jiff::{SignedDuration, Timestamp};
 // use rocket::{form::Form, post, serde::json::Json, FromForm};
 use serde::{Deserialize, Serialize};
 
@@ -76,10 +76,10 @@ pub async fn tc001(token: Form<RequestData>) -> Result<Form<SuccessResponse>, Fo
             error_codes: Some(error_codes),
         }));
     }
-    let timestamp = Utc::now()
-        .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+    let timestamp = Timestamp::now()
+        .checked_sub(SignedDuration::from_mins(10))
         .unwrap()
-        .to_rfc3339();
+        .to_string();
 
     let response = SuccessResponse {
         success: true,

@@ -988,10 +988,10 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 name = "hcaptcha"
 version = "3.2.8"
 dependencies = [
- "chrono",
  "claims",
  "hcaptcha_derive",
  "hex",
+ "jiff",
  "lambda_runtime",
  "log",
  "mockd",
@@ -1640,8 +1640,8 @@ version = "3.1.1"
 dependencies = [
  "axum",
  "axum-test",
- "chrono",
  "hcaptcha",
+ "jiff",
  "serde",
  "serde_json",
  "serde_urlencoded",
@@ -2579,13 +2579,13 @@ version = "3.1.1"
 name = "test-suite-default"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",
@@ -2598,13 +2598,13 @@ dependencies = [
 name = "test-suite-enterprise"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",
@@ -2617,13 +2617,13 @@ dependencies = [
 name = "test-suite-native-only"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",
@@ -2636,13 +2636,13 @@ dependencies = [
 name = "test-suite-no-default"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",
@@ -2655,13 +2655,13 @@ dependencies = [
 name = "test-suite-rustls-only"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",
@@ -2674,13 +2674,13 @@ dependencies = [
 name = "test-suite-trace"
 version = "3.1.1"
 dependencies = [
- "chrono",
  "claims",
  "env_logger",
  "hcaptcha",
  "hcaptcha_derive",
  "hex",
  "itertools",
+ "jiff",
  "mockd",
  "rand",
  "serde_json",

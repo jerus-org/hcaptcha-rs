@@ -15,13 +15,13 @@ trace = []
 [dependencies]
 
 [dev-dependencies]
-chrono.workspace = true
 claims.workspace = true
 env_logger.workspace = true
 hcaptcha = { path = "../hcaptcha", features = ["enterprise"] }
 hcaptcha_derive = { path = "../hcaptcha_derive" }
 hex.workspace = true
 itertools.workspace = true
+jiff.workspace = true
 mockd.workspace = true
 rand.workspace = true
 serde_json.workspace = true
