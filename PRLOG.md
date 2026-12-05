@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs-add CLAUDE.md with agent rules(pr [#1707])
 
+### Fixed
+
+- deps: clear audit findings and ignore chrono(pr [#1708])
+
 ## [3.2.9] - 2026-10-25
 
 ### Fixed
@@ -1952,6 +1956,7 @@ emitted if a tracing subscriber is not found.
 [#1691]: https://github.com/jerus-org/hcaptcha-rs/pull/1691
 [#1692]: https://github.com/jerus-org/hcaptcha-rs/pull/1692
 [#1707]: https://github.com/jerus-org/hcaptcha-rs/pull/1707
+[#1708]: https://github.com/jerus-org/hcaptcha-rs/pull/1708
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
