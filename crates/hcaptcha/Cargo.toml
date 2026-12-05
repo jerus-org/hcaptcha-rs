@@ -49,8 +49,8 @@ uuid.workspace = true
 url.workspace = true
 
 [dev-dependencies]
-chrono.workspace = true
 claims.workspace = true
+jiff.workspace = true
 mockd.workspace = true
 hex.workspace = true
 lambda_runtime.workspace = true

@@ -420,8 +420,8 @@ impl Client {
 mod tests {
     use super::*;
     use crate::{Code, Error};
-    use chrono::{TimeDelta, Utc};
     use claims::{assert_err, assert_ok};
+    use jiff::{SignedDuration, Timestamp};
     use rand::distr::Alphanumeric;
     use rand::{rng, RngExt};
     use serde_json::json;
@@ -454,10 +454,10 @@ mod tests {
 
         let expected_body = format!("response={}&secret={}", token, secret);
 
-        let timestamp = Utc::now()
-            .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+        let timestamp = Timestamp::now()
+            .checked_sub(SignedDuration::from_mins(10))
             .unwrap()
-            .to_rfc3339();
+            .to_string();
 
         let response_template = ResponseTemplate::new(200).set_body_json(json!({
             "success": true,
@@ -493,10 +493,10 @@ mod tests {
         let token2 = random_string(100);
         let secret = format!("0x{}", hex::encode(random_string(20)));
 
-        let timestamp = Utc::now()
-            .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+        let timestamp = Timestamp::now()
+            .checked_sub(SignedDuration::from_mins(10))
             .unwrap()
-            .to_rfc3339();
+            .to_string();
 
         let response_template = ResponseTemplate::new(200).set_body_json(json!({
             "success": true,
@@ -562,10 +562,10 @@ mod tests {
 
         let expected_body = format!("response={}&secret={}", token, secret);
 
-        let timestamp = Utc::now()
-            .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+        let timestamp = Timestamp::now()
+            .checked_sub(SignedDuration::from_mins(10))
             .unwrap()
-            .to_rfc3339();
+            .to_string();
 
         let response_template = ResponseTemplate::new(200).set_body_json(json!({
             "success": true,
@@ -634,10 +634,10 @@ mod tests {
 
         let expected_body = format!("response={}&remoteip={}&secret={}", token, remoteip, secret);
 
-        let timestamp = Utc::now()
-            .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+        let timestamp = Timestamp::now()
+            .checked_sub(SignedDuration::from_mins(10))
             .unwrap()
-            .to_rfc3339();
+            .to_string();
 
         let response_template = ResponseTemplate::new(200).set_body_json(json!({
             "success": true,
@@ -679,10 +679,10 @@ mod tests {
 
         let expected_body = format!("response={}&sitekey={}&secret={}", token, sitekey, secret);
 
-        let timestamp = Utc::now()
-            .checked_sub_signed(TimeDelta::try_minutes(10).unwrap())
+        let timestamp = Timestamp::now()
+            .checked_sub(SignedDuration::from_mins(10))
             .unwrap()
-            .to_rfc3339();
+            .to_string();
 
         let response_template = ResponseTemplate::new(200).set_body_json(json!({
             "success": true,
