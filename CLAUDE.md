@@ -42,6 +42,9 @@ See `ARCHITECTURE.md` for the design. In short:
   and compile-fail cases live under `tests/ui/`.
 - `crates/test-wasm/`: WebAssembly tests.
 - `deny.toml`: advisory, licence and ban policy.
+- `pcu.toml` holds the `verify-signatures` policy. It is read from `main`, never
+  from the branch under review. Only GitHub App bot addresses go in its allow
+  list; people are trusted by being collaborators with write access.
 - Generated or derived, never edit by hand: `Cargo.lock`, `PRLOG.md` (pcu),
   each crate's `CHANGELOG.md` (gen-changelog, run by its `release-hook.sh`).
 
@@ -89,9 +92,9 @@ A change to a `tests/ui` file can change a stored expectation; regenerate it wit
   `update_prlog.yml` and a nightly wasm canary), toolkit orb
   `jerus-org/circleci-toolkit` (Renovate bumps it). GitHub holds only
   `CODEOWNERS`, issue templates and the OpenSSF Scorecards workflow.
-- Pull-request jobs: signature verification, required and optional builds,
-  common tests, idiomatic Rust (fmt/clippy), doc build, security audit, wasm
-  tests, the example programs and the compile tests. `main` adds SonarCloud and
-  coverage.
+- Pull-request jobs: signature verification (reads `pcu.toml` from `main`),
+  required and optional builds, common tests, idiomatic Rust (fmt/clippy), doc
+  build, security audit, wasm tests, the example programs and the compile
+  tests. `main` adds SonarCloud and coverage.
 - Release: `cargo release` from `main` (`release.toml`, signed commit and tag),
   with the version taken from the commits by nextsv.
