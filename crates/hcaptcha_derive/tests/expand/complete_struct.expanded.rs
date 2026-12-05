@@ -29,40 +29,44 @@ impl ::core::fmt::Debug for ContactForm {
         )
     }
 }
-impl Hcaptcha for ContactForm {
+impl ::hcaptcha::Hcaptcha for ContactForm {
     fn valid_response(
         &self,
         secret: &str,
-        uri: Option<String>,
-    ) -> std::pin::Pin<
-        Box<
-            dyn std::future::Future<Output = Result<hcaptcha::Response, hcaptcha::Error>>,
+        uri: ::core::option::Option<::std::string::String>,
+    ) -> ::std::pin::Pin<
+        ::std::boxed::Box<
+            dyn ::std::future::Future<
+                Output = ::core::result::Result<::hcaptcha::Response, ::hcaptcha::Error>,
+            >,
         >,
     > {
-        let mut client = hcaptcha::Client::new();
-        if let Some(u) = uri {
+        let mut client = ::hcaptcha::Client::new();
+        if let ::core::option::Option::Some(u) = uri {
             match client.set_url(&u) {
-                Ok(c) => client = c,
-                Err(e) => {
-                    return Box::pin(async { Err(e) });
+                ::core::result::Result::Ok(c) => client = c,
+                ::core::result::Result::Err(e) => {
+                    return ::std::boxed::Box::pin(async {
+                        ::core::result::Result::Err(e)
+                    });
                 }
             };
         }
         #[allow(unused_mut)]
         let mut captcha;
-        match hcaptcha::Captcha::new(&self.token) {
-            Ok(c) => captcha = c,
-            Err(e) => {
-                return Box::pin(async { Err(e) });
+        match ::hcaptcha::Captcha::new(&self.token) {
+            ::core::result::Result::Ok(c) => captcha = c,
+            ::core::result::Result::Err(e) => {
+                return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
             }
         };
         let request;
-        match hcaptcha::Request::new(&secret, captcha) {
-            Ok(r) => request = r,
-            Err(e) => {
-                return Box::pin(async { Err(e) });
+        match ::hcaptcha::Request::new(&secret, captcha) {
+            ::core::result::Result::Ok(r) => request = r,
+            ::core::result::Result::Err(e) => {
+                return ::std::boxed::Box::pin(async { ::core::result::Result::Err(e) });
             }
         };
-        Box::pin(client.verify(request))
+        ::std::boxed::Box::pin(client.verify(request))
     }
 }
