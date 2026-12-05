@@ -14,8 +14,9 @@ unmaintained = "warn"
 yanked = "deny"
 notice = "warn"
 ignore = [
-    # Add specific advisory IDs to ignore here if needed
-    # Example: "RUSTSEC-2020-0001",
+    # RUSTSEC-2026-0543: chrono is unmaintained; reached only through test
+    # tooling (own tests, mockd, axum-test). Tracked: jerus-org/pcu#1153.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; reached only through test tooling" },
 ]
 
 [licenses]

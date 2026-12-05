@@ -12,6 +12,8 @@ workflows:
     jobs:
       - toolkit/security:
           sonarcloud: false
+          # RUSTSEC-2026-0543: chrono unmaintained; test tooling only (jerus-org/pcu#1153).
+          ignore_advisories: RUSTSEC-2026-0543
 
       - toolkit/rust_miri:
           name: miri_tests

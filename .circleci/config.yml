@@ -132,6 +132,8 @@ workflows:
       - toolkit/security:
           name: security audit only
           sonarcloud: false
+          # RUSTSEC-2026-0543: chrono unmaintained; test tooling only (jerus-org/pcu#1153).
+          ignore_advisories: RUSTSEC-2026-0543
           filters:
             branches:
               only:
@@ -139,6 +141,8 @@ workflows:
       - toolkit/security:
           name: security with sonarcloud
           context: SonarCloud
+          # RUSTSEC-2026-0543: chrono unmaintained; test tooling only (jerus-org/pcu#1153).
+          ignore_advisories: RUSTSEC-2026-0543
           filters:
             branches:
               ignore:
