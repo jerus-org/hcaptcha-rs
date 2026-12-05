@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - docs-add CLAUDE.md with agent rules(pr [#1707])
+- refactor-replace chrono with jiff in tests(pr [#1709])
 
 ### Fixed
 
@@ -1957,6 +1958,7 @@ emitted if a tracing subscriber is not found.
 [#1692]: https://github.com/jerus-org/hcaptcha-rs/pull/1692
 [#1707]: https://github.com/jerus-org/hcaptcha-rs/pull/1707
 [#1708]: https://github.com/jerus-org/hcaptcha-rs/pull/1708
+[#1709]: https://github.com/jerus-org/hcaptcha-rs/pull/1709
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
