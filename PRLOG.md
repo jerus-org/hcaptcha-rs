@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - derive: qualify paths in generated impl(pr [#1713])
 - deps: update github/codeql-action action to v4.39.5(pr [#1696])
 - deps: lock file maintenance(pr [#1723])
+- deps: update rust crate clap to 4.6.10(pr [#1697])
 
 ## [3.2.9] - 2026-10-25
 
@@ -1971,6 +1972,7 @@ emitted if a tracing subscriber is not found.
 [#1715]: https://github.com/jerus-org/hcaptcha-rs/pull/1715
 [#1696]: https://github.com/jerus-org/hcaptcha-rs/pull/1696
 [#1723]: https://github.com/jerus-org/hcaptcha-rs/pull/1723
+[#1697]: https://github.com/jerus-org/hcaptcha-rs/pull/1697
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
