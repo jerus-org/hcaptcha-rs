@@ -57,7 +57,7 @@ version: 2.1
 
 orbs:
   toolkit: jerus-org/circleci-toolkit@8.1.1
-  node: circleci/node@7.2.1
+  node: circleci/node@7.3.0
 
 commands:
   install_wasm_nightly:
