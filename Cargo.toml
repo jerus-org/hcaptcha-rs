@@ -37,7 +37,7 @@ jiff = { version = "0.2.38", default-features = false, features = ["std"] }
 lambda_runtime = "1.5.0"
 log = "0.4.35"
 macrotest = "1.2.1"
-mockd = { version = "0.5.3", features = ["internet", "unique", "words"] }
+mockd = { version = "0.6.0", features = ["internet", "unique", "words"] }
 proc-macro2 = "1.0.107"
 quote = "1.0.47"
 rand = "0.10.3"
