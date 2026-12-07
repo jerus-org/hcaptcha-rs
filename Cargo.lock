@@ -1612,12 +1612,12 @@ dependencies = [
 
 [[package]]
 name = "mockd"
-version = "0.5.4"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7379b82f7136a0ca9fce2bee0006bad2f3a47465f99d7f84938db8c521d53f0"
+checksum = "c58af3937163bc88e05091a43dab76d9b36fbb19ac32d7fa08a73a81fc250abb"
 dependencies = [
- "chrono",
- "simplerand",
+ "fastrand",
+ "jiff 1.1.0",
  "uuid",
 ]
 
@@ -2398,15 +2398,6 @@ name = "simdutf8"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
-
-[[package]]
-name = "simplerand"
-version = "1.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e111daec97c913e764c730b11de670f36adfc9ef87c791ee8999ecc3ded8f644"
-dependencies = [
- "lazy_static",
-]
 
 [[package]]
 name = "slab"
