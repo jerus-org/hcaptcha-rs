@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate uuid to 1.29.3(pr [#1717])
 - deps: update wasm-bindgen packages(pr [#1718])
 - deps: update dependency node to v7.3.0(pr [#1719])
+- deps: update ossf/scorecard-action action to v2.6.0(pr [#1720])
 
 ## [3.2.9] - 2026-10-25
 
@@ -2001,6 +2002,7 @@ emitted if a tracing subscriber is not found.
 [#1717]: https://github.com/jerus-org/hcaptcha-rs/pull/1717
 [#1718]: https://github.com/jerus-org/hcaptcha-rs/pull/1718
 [#1719]: https://github.com/jerus-org/hcaptcha-rs/pull/1719
+[#1720]: https://github.com/jerus-org/hcaptcha-rs/pull/1720
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
