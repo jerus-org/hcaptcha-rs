@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor-replace chrono with jiff in tests(pr [#1709])
 - chore-derive audit.toml, toolkit 8.1.1(pr [#1711])
 - chore-add verify-signatures policy(pr [#1715])
+- chore-Update deny.toml to new config(pr [#1732])
 
 ### Fixed
 
@@ -2017,6 +2018,7 @@ emitted if a tracing subscriber is not found.
 [#1728]: https://github.com/jerus-org/hcaptcha-rs/pull/1728
 [#1729]: https://github.com/jerus-org/hcaptcha-rs/pull/1729
 [#1730]: https://github.com/jerus-org/hcaptcha-rs/pull/1730
+[#1732]: https://github.com/jerus-org/hcaptcha-rs/pull/1732
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
