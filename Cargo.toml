@@ -30,7 +30,7 @@ claims = "0.8.0"
 clap = "4.6.10"
 clap-verbosity-flag = "3.0.4"
 color-eyre = "0.6.5"
-env_logger = "0.11.12"
+env_logger = "0.11.13"
 hex = "0.4.3"
 itertools = "0.15.0"
 jiff = { version = "1.1.1", default-features = false, features = ["std"] }
