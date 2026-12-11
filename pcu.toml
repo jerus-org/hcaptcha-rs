@@ -1,7 +1,7 @@
 # [verify_signatures] is read from origin/main, never from the branch under review.
 [verify_signatures]
-# The hard stop is off while the policy is observed; a later change turns it on.
-fail_on_external = false
+# A commit from an external contributor (not a write collaborator, not allow-listed) fails the check.
+fail_on_external = true
 
 # The web-flow key signs for any author, so `pr_authors` also checks who opened the PR.
 [[verify_signatures.allow]]
