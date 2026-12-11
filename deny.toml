@@ -9,10 +9,8 @@
 # Security vulnerability database checks
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
-vulnerability = "deny"
-unmaintained = "warn"
+unmaintained = "workspace"
 yanked = "deny"
-notice = "warn"
 ignore = [
     # RUSTSEC-2026-0543: chrono is unmaintained; reached only through test
     # tooling (the mockd dev-dependency and axum-test). Tracked: jerus-org/pcu#1153.
@@ -21,7 +19,6 @@ ignore = [
 
 [licenses]
 # License compatibility checks
-unlicensed = "deny"
 allow = [
     "MIT",
     "Apache-2.0",
@@ -31,14 +28,6 @@ allow = [
     "ISC",
     "Unicode-DFS-2016",
 ]
-deny = [
-    "GPL-2.0",
-    "GPL-3.0",
-    "AGPL-3.0",
-]
-copyleft = "deny"
-allow-osi-fsf-free = "neither"
-default = "deny"
 confidence-threshold = 0.8
 
 # Private workspace members (not published to crates.io)
