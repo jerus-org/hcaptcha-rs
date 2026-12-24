@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#1734])
 - deps: update rust crate serde to 1.0.230(pr [#1738])
 - deps: update dependency toolkit to v8.1.3(pr [#1735])
+- deps: update github/codeql-action action to v4.39.7(pr [#1736])
 
 ## [3.2.9] - 2026-10-25
 
@@ -2027,6 +2028,7 @@ emitted if a tracing subscriber is not found.
 [#1734]: https://github.com/jerus-org/hcaptcha-rs/pull/1734
 [#1738]: https://github.com/jerus-org/hcaptcha-rs/pull/1738
 [#1735]: https://github.com/jerus-org/hcaptcha-rs/pull/1735
+[#1736]: https://github.com/jerus-org/hcaptcha-rs/pull/1736
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
