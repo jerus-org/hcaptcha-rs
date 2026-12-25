@@ -52,11 +52,11 @@ serde = { version = "1.0.230", features = ["derive"] }
 syn = { version = "3.0.10", features = ["extra-traits"] }
 thiserror = "2.0.24"
 tokio = { version = "1.54.1", features = ["rt", "macros"] }
-tracing = { version = "0.1.44", features = ["log", "attributes"] }
-tracing-appender = "0.2.5"
+tracing = { version = "0.1.45", features = ["log", "attributes"] }
+tracing-appender = "0.2.6"
 tracing-bunyan-formatter = "0.3.12"
 tracing-log = "0.2.0"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 tracing-test = "0.2.6"
 wiremock = "0.6.5"
 trybuild = "1.0.128"
