@@ -55,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate trybuild to 1.0.128(pr [#1740])
 - deps: update tracing packages(pr [#1741])
 - deps: update rust crate itertools to 0.16.0(pr [#1742])
+- deps: update rust crate tokio to 1.55.0(pr [#1743])
 
 ## [3.2.9] - 2026-10-25
 
@@ -2039,6 +2040,7 @@ emitted if a tracing subscriber is not found.
 [#1740]: https://github.com/jerus-org/hcaptcha-rs/pull/1740
 [#1741]: https://github.com/jerus-org/hcaptcha-rs/pull/1741
 [#1742]: https://github.com/jerus-org/hcaptcha-rs/pull/1742
+[#1743]: https://github.com/jerus-org/hcaptcha-rs/pull/1743
 [Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
