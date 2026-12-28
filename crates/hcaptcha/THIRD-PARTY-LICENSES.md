@@ -13,7 +13,7 @@ dependency graph with [`cargo-about`](https://github.com/EmbarkStudios/cargo-abo
 
 ## Overview
 
-- **MIT License** — 133 crate(s)
+- **MIT License** — 135 crate(s)
 - **Unicode License v3** — 19 crate(s)
 - **Apache License 2.0** — 5 crate(s)
 - **ISC License** — 4 crate(s)
@@ -24,7 +24,7 @@ dependency graph with [`cargo-about`](https://github.com/EmbarkStudios/cargo-abo
 
 Used by:
 
-- openssl 0.10.81
+- openssl 0.10.82
 
 ```text
                                  Apache License
@@ -236,10 +236,10 @@ Used by:
 
 Used by:
 
-- aws-lc-sys 0.46.0
+- aws-lc-sys 0.48.0
 - dunce 1.0.5
 - ryu 1.0.23
-- sync_wrapper 1.0.2
+- sync_wrapper 1.0.3
 
 ```text
 Apache License
@@ -361,7 +361,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- aws-lc-sys 0.46.0
+- aws-lc-sys 0.48.0
 
 ```text
 Copyright (c) <year> <owner>. 
@@ -382,7 +382,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 Used by:
 
-- webpki-root-certs 1.0.11
+- webpki-root-certs 1.0.12
 
 ```text
 # Community Data License Agreement - Permissive - Version 2.0
@@ -476,7 +476,7 @@ Used by:
 
 Used by:
 
-- rustls-webpki 0.103.16
+- rustls-webpki 0.103.17
 
 ```text
 Except as otherwise noted, this project is licensed under the following
@@ -505,18 +505,17 @@ third-party/chromium/LICENSE.
 
 Used by:
 
-- aws-lc-rs 1.18.2
-- aws-lc-sys 0.46.0
+- aws-lc-rs 1.20.0
+- aws-lc-sys 0.48.0
 
 ```text
-ISC License:
+ISC License
 
-Copyright (c) 2004-2010 by Internet Systems Consortium, Inc. ("ISC")
-Copyright (c) 1995-2003 by Internet Software Consortium
+Copyright <year> <owner> 
 
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
 
-THE SOFTWARE IS PROVIDED "AS IS" AND ISC DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL ISC BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ```
 
@@ -645,7 +644,7 @@ SOFTWARE.
 
 Used by:
 
-- form_urlencoded 1.2.2
+- form_urlencoded 1.2.3
 
 ```text
 Copyright (c) 2013-2016 The rust-url developers
@@ -682,7 +681,7 @@ Used by:
 
 - idna 1.1.0
 - percent-encoding 2.3.2
-- url 2.5.8
+- url 2.5.9
 
 ```text
 Copyright (c) 2013-2025 The rust-url developers
@@ -717,22 +716,22 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- cc 1.10.0
+- cc 1.14.0
 - cfg-if 1.0.5
 - cmake 0.1.58
-- find-msvc-tools 0.1.15
+- find-msvc-tools 0.1.18
 - jobserver 0.1.35
-- js-sys 0.3.106
-- openssl-probe 0.2.1
-- openssl-sys 0.9.117
+- js-sys 0.3.107
+- openssl-probe 0.2.2
+- openssl-sys 0.9.118
 - pkg-config 0.3.34
-- socket2 0.6.5
-- wasm-bindgen-futures 0.4.79
-- wasm-bindgen-macro-support 0.2.129
-- wasm-bindgen-macro 0.2.129
-- wasm-bindgen-shared 0.2.129
-- wasm-bindgen 0.2.129
-- web-sys 0.3.106
+- socket2 0.6.7
+- wasm-bindgen-futures 0.4.80
+- wasm-bindgen-macro-support 0.2.130
+- wasm-bindgen-macro 0.2.130
+- wasm-bindgen-shared 0.2.130
+- wasm-bindgen 0.2.130
+- web-sys 0.3.107
 
 ```text
 Copyright (c) 2014 Alex Crichton
@@ -767,7 +766,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- mio 1.2.4
+- mio 1.2.6
 
 ```text
 Copyright (c) 2014 Carl Lerche and other MIO contributors
@@ -796,7 +795,7 @@ THE SOFTWARE.
 
 Used by:
 
-- errno 0.3.14
+- errno 0.3.15
 
 ```text
 Copyright (c) 2014 Chris Wong
@@ -832,7 +831,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - bitflags 2.13.2
-- log 0.4.34
+- log 0.4.35
 
 ```text
 Copyright (c) 2014 The Rust Project Developers
@@ -867,7 +866,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- uuid 1.29.0
+- uuid 1.30.0
 
 ```text
 Copyright (c) 2014 The Rust Project Developers
@@ -903,7 +902,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- hyper 1.12.0
+- hyper 1.13.1
 
 ```text
 Copyright (c) 2014-2026 Sean McArthur
@@ -996,10 +995,11 @@ SOFTWARE.
 
 Used by:
 
-- schannel 0.1.30
+- schannel 0.1.31
 
 ```text
 Copyright (c) 2015 steffengy
+Portions of `src/link.rs` copyright (c) Microsoft Corporation.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -1083,7 +1083,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- hashbrown 0.17.1
+- hashbrown 0.17.2
 
 ```text
 Copyright (c) 2016 Amanieu d'Antras
@@ -1155,7 +1155,7 @@ Used by:
 
 - hyper-rustls 0.27.10
 - rustls-native-certs 0.8.5
-- rustls 0.23.46
+- rustls 0.23.49
 
 ```text
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
@@ -1254,7 +1254,7 @@ SOFTWARE.
 
 Used by:
 
-- indexmap 2.14.2
+- indexmap 2.15.0
 
 ```text
 Copyright (c) 2016--2017
@@ -1519,7 +1519,7 @@ SOFTWARE.
 
 Used by:
 
-- h2 0.4.20
+- h2 0.4.21
 
 ```text
 Copyright (c) 2017 h2 authors
@@ -1554,7 +1554,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- http 1.5.0
+- http 1.6.0
 
 ```text
 Copyright (c) 2017 http-rs authors
@@ -1624,7 +1624,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- bytes 1.12.1
+- bytes 1.12.2
 
 ```text
 Copyright (c) 2018 Carl Lerche
@@ -1659,7 +1659,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- smallvec 1.16.4
+- smallvec 1.16.6
 
 ```text
 Copyright (c) 2018 The Servo Project Developers
@@ -1755,7 +1755,7 @@ THE SOFTWARE.
 
 Used by:
 
-- zeroize 1.9.1
+- zeroize 1.9.2
 
 ```text
 Copyright (c) 2018-2026 The RustCrypto Project Developers
@@ -1790,7 +1790,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- getrandom 0.4.3
+- getrandom 0.4.4
 
 ```text
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -1861,7 +1861,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- bumpalo 3.20.3
+- bumpalo 3.20.4
 
 ```text
 Copyright (c) 2019 Nick Fitzgerald
@@ -1897,9 +1897,9 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - tokio-native-tls 0.3.1
-- tracing-attributes 0.1.31
-- tracing-core 0.1.36
-- tracing 0.1.44
+- tracing-attributes 0.1.32
+- tracing-core 0.1.37
+- tracing 0.1.45
 
 ```text
 Copyright (c) 2019 Tokio Contributors
@@ -2042,7 +2042,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- openssl-macros 0.1.1
+- openssl-macros 0.1.2
 
 ```text
 Copyright (c) 2022 Steven Fackler
@@ -2071,8 +2071,8 @@ SOFTWARE.
 
 Used by:
 
-- hcaptcha 3.2.8
-- hcaptcha_derive 3.2.9
+- hcaptcha 3.2.9
+- hcaptcha_derive 3.2.10
 
 ```text
 Copyright (c) 2022 jerusdp
@@ -2101,7 +2101,7 @@ THE SOFTWARE.
 
 Used by:
 
-- rustls-pki-types 1.15.1
+- rustls-pki-types 1.16.0
 
 ```text
 Copyright (c) 2023 Dirkjan Ochtman <dirkjan@ochtman.nl>
@@ -2136,7 +2136,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- hyper-util 0.1.21
+- hyper-util 0.1.22
 
 ```text
 Copyright (c) 2023-2025 Sean McArthur
@@ -2252,7 +2252,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- ipnet 2.12.2
+- ipnet 2.12.3
 
 ```text
 Copyright 2017 Juniper Networks, Inc.
@@ -2269,7 +2269,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- utf8_iter 1.0.4
+- utf8_iter 1.1.0
+- utf_types 1.0.0
 
 ```text
 Copyright Mozilla Foundation
@@ -2297,37 +2298,6 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
-
-```
-
-## MIT License
-
-Used by:
-
-- fs_extra 1.3.0
-
-```text
-MIT License
-
-Copyright (c) 2017 Denis Kurilenko
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ```
 
@@ -2369,8 +2339,10 @@ Used by:
 - jni-macros 0.22.4
 - jni-sys-macros 0.4.1
 - jni 0.22.4
-- r-efi 6.0.0
+- r-efi 7.2.0
 - rustls-platform-verifier-android 0.2.0
+- uuid-rng-internal 1.30.0
+- windows-link 0.101.0
 - windows-link 0.2.1
 - windows-sys 0.61.2
 
@@ -2401,7 +2373,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - tokio-util 0.7.20
-- tokio 1.54.1
+- tokio 1.55.0
 
 ```text
 MIT License
@@ -2463,24 +2435,24 @@ Used by:
 - atomic-waker 1.1.2
 - displaydoc 0.2.7
 - fastrand 2.5.0
-- itoa 1.0.18
+- itoa 1.0.19
 - linux-raw-sys 0.12.1
 - once_cell 1.21.4
-- pin-project-lite 0.2.17
+- pin-project-lite 0.2.19
 - proc-macro2 1.0.107
 - quote 1.0.47
-- rustix 1.1.5
+- rustix 1.1.6
 - rustversion 1.0.23
 - semver 1.0.28
-- serde 1.0.229
-- serde_core 1.0.229
-- serde_derive 1.0.229
-- serde_json 1.0.154
-- simd_cesu8 1.2.0
+- serde 1.0.230
+- serde_core 1.0.230
+- serde_derive 1.0.230
+- serde_json 1.0.157
+- simd_cesu8 1.2.1
 - syn 2.0.119
-- syn 3.0.9
-- thiserror-impl 2.0.21
-- thiserror 2.0.21
+- syn 3.0.10
+- thiserror-impl 2.0.24
+- thiserror 2.0.24
 - unicode-ident 1.0.27
 - wasi 0.11.1+wasi-snapshot-preview1
 - zmij 1.0.23
@@ -2516,7 +2488,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- tracing-core 0.1.36
+- tracing-core 0.1.37
 
 ```text
 The MIT License (MIT)
@@ -2547,8 +2519,8 @@ SOFTWARE.
 
 Used by:
 
-- memchr 2.8.3
-- walkdir 2.5.0
+- memchr 2.8.4
+- walkdir 2.5.1
 
 ```text
 The MIT License (MIT)
@@ -2579,7 +2551,7 @@ THE SOFTWARE.
 
 Used by:
 
-- combine 4.6.9
+- combine 4.6.10
 
 ```text
 The MIT License (MIT)
@@ -2673,7 +2645,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- aws-lc-sys 0.46.0
+- aws-lc-sys 0.48.0
 
 ```text
 The MIT License (MIT)
