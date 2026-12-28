@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.2.10] - 2026-12-28
 
 ### Changed
 
@@ -2043,7 +2043,7 @@ emitted if a tracing subscriber is not found.
 [#1742]: https://github.com/jerus-org/hcaptcha-rs/pull/1742
 [#1743]: https://github.com/jerus-org/hcaptcha-rs/pull/1743
 [#1744]: https://github.com/jerus-org/hcaptcha-rs/pull/1744
-[Unreleased]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...HEAD
+[3.2.10]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.9...v3.2.10
 [3.2.9]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.8...v3.2.9
 [3.2.8]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.7...v3.2.8
 [3.2.7]: https://github.com/jerus-org/hcaptcha-rs/compare/v3.2.6...v3.2.7
