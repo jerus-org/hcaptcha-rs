@@ -106,6 +106,9 @@ use proc_macro2::Ident;
 use quote::quote;
 use syn::{Data, DataStruct, DeriveInput};
 
+// Keep in sync with the helper attributes registered on `hcaptcha_derive`.
+const HELPER_ATTRIBUTES: [&str; 3] = ["captcha", "remoteip", "sitekey"];
+
 /// Derive the Hcaptcha trait for a struct.
 ///
 /// # Example
@@ -289,23 +292,27 @@ fn get_struct_data<'a>(data: &'a Data, name: &Ident) -> Result<&'a DataStruct, s
     }
 }
 
-/// Iterate through the fields in the struct to find the attributes
-/// that identify the fields relevant to hcaptcha processing
+/// Iterate through every attribute on the struct's fields to find the helper
+/// attributes that identify fields relevant to hcaptcha processing. Unrelated
+/// attributes, including those with multi-segment paths, are ignored.
 fn get_attributes(data_struct: &DataStruct) -> HashMap<String, &Ident> {
     let mut attributes = HashMap::new();
 
-    let _: Vec<String> = data_struct
-        .fields
-        .iter()
-        .filter(|f| !f.attrs.is_empty())
-        .map(|f| {
-            let a = f.attrs[0].path().get_ident().unwrap().to_string();
-            if let Some(i) = &f.ident {
-                attributes.insert(a.clone(), i);
+    for field in &data_struct.fields {
+        let Some(field_ident) = &field.ident else {
+            continue;
+        };
+
+        for attr in &field.attrs {
+            let Some(attr_ident) = attr.path().get_ident() else {
+                continue;
+            };
+            let attr_name = attr_ident.to_string();
+            if HELPER_ATTRIBUTES.contains(&attr_name.as_str()) {
+                attributes.insert(attr_name, field_ident);
             }
-            a
-        })
-        .collect();
+        }
+    }
 
     attributes
 }
@@ -316,7 +323,7 @@ mod tests {
     use quote::format_ident;
     use std::iter::FromIterator;
     use syn::parse::Parser;
-    use syn::{Attribute, Field, Fields, FieldsNamed};
+    use syn::{Attribute, DeriveInput, Field, Fields, FieldsNamed};
 
     use super::*;
 
@@ -448,7 +455,7 @@ mod tests {
     #[test]
     fn test_get_attributes_with_single_field() {
         let ident = format_ident!("field_name");
-        let attr = Attribute::parse_outer.parse_str("#[serde]").unwrap();
+        let attr = Attribute::parse_outer.parse_str("#[captcha]").unwrap();
 
         let field = Field {
             attrs: vec![attr[0].clone()],
@@ -471,13 +478,13 @@ mod tests {
 
         let attributes = get_attributes(&data_struct);
         assert_eq!(attributes.len(), 1);
-        assert_eq!(attributes.get("serde").unwrap().to_string(), "field_name");
+        assert_eq!(attributes.get("captcha").unwrap().to_string(), "field_name");
     }
 
     #[test]
     fn test_get_attributes_multiple_fields() {
         let field1 = Field {
-            attrs: vec![Attribute::parse_outer.parse_str("#[serde]").unwrap()[0].clone()],
+            attrs: vec![Attribute::parse_outer.parse_str("#[captcha]").unwrap()[0].clone()],
             vis: syn::Visibility::Inherited,
             ident: Some(format_ident!("field1")),
             colon_token: None,
@@ -487,7 +494,7 @@ mod tests {
         };
 
         let field2 = Field {
-            attrs: vec![Attribute::parse_outer.parse_str("#[rename]").unwrap()[0].clone()],
+            attrs: vec![Attribute::parse_outer.parse_str("#[remoteip]").unwrap()[0].clone()],
             vis: syn::Visibility::Inherited,
             ident: Some(format_ident!("field2")),
             colon_token: None,
@@ -507,8 +514,8 @@ mod tests {
 
         let attributes = get_attributes(&data_struct);
         assert_eq!(attributes.len(), 2);
-        assert_eq!(attributes.get("serde").unwrap().to_string(), "field1");
-        assert_eq!(attributes.get("rename").unwrap().to_string(), "field2");
+        assert_eq!(attributes.get("captcha").unwrap().to_string(), "field1");
+        assert_eq!(attributes.get("remoteip").unwrap().to_string(), "field2");
     }
 
     #[test]
@@ -534,5 +541,61 @@ mod tests {
 
         let attributes = get_attributes(&data_struct);
         assert!(attributes.is_empty());
+    }
+
+    #[test]
+    fn test_get_attributes_finds_hcaptcha_attributes_after_other_attributes() {
+        let input: DeriveInput = syn::parse_quote! {
+            struct ContactForm {
+                #[doc = "The hCaptcha response token."]
+                #[captcha]
+                token: String,
+                #[allow(dead_code)]
+                #[remoteip]
+                remote_ip: String,
+            }
+        };
+        let data_struct = get_struct_data(&input.data, &input.ident).unwrap();
+
+        let attributes = get_attributes(data_struct);
+
+        assert_eq!(attributes.len(), 2);
+        assert_eq!(attributes["captcha"].to_string(), "token");
+        assert_eq!(attributes["remoteip"].to_string(), "remote_ip");
+    }
+
+    #[test]
+    fn test_get_attributes_skips_multi_segment_attribute_paths() {
+        let input: DeriveInput = syn::parse_quote! {
+            struct ContactForm {
+                #[rustfmt::skip]
+                #[captcha]
+                token: String,
+            }
+        };
+        let data_struct = get_struct_data(&input.data, &input.ident).unwrap();
+
+        let attributes = get_attributes(data_struct);
+
+        assert_eq!(attributes.len(), 1);
+        assert_eq!(attributes["captcha"].to_string(), "token");
+    }
+
+    #[test]
+    fn test_get_attributes_ignores_unrelated_attributes() {
+        let input: DeriveInput = syn::parse_quote! {
+            struct ContactForm {
+                #[serde]
+                token: String,
+                #[captcha]
+                response: String,
+            }
+        };
+        let data_struct = get_struct_data(&input.data, &input.ident).unwrap();
+
+        let attributes = get_attributes(data_struct);
+
+        assert_eq!(attributes.len(), 1);
+        assert_eq!(attributes["captcha"].to_string(), "response");
     }
 }
